@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amar AI - All in One AI Platform</title>
+<style>
+:root {
+  --bg:#0b0d17;
+  --panel:#121625;
+  --panel2:#191f31;
+  --text:#f5f6ff;
+  --muted:#929bb2;
+  --accent:#8b72ff;
+  --border:#282e42;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+}
+.app{display:flex;min-height:100vh}
+.sidebar{
+  width:250px;background:#101421;border-right:1px solid var(--border);
+  padding:24px 16px;display:flex;flex-direction:column;
+  flex-shrink:0;
+}
+.logo{font-size:25px;font-weight:800;margin-bottom:8px}
+.logo span{color:var(--accent)}
+.tagline{font-size:12px;color:var(--muted);margin-bottom:35px}
+.nav-title{
+  font-size:11px;color:var(--muted);margin:20px 10px 10px;
+  letter-spacing:1.5px;
+}
+.nav{
+  padding:12px;border-radius:9px;color:#c6cbe0;
+  cursor:pointer;margin-bottom:5px;font-size:14px;
+  transition:.2s;
+}
+.nav:hover,.nav.active{background:#252342;color:white}
+.nav.active{border-left:3px solid var(--accent)}
+.sidebar-bottom{margin-top:auto;color:var(--muted);font-size:12px}
+.main{flex:1;min-width:0;padding:25px 5% 50px}
+.topbar{display:flex;justify-content:space-between;align-items:center}
+.topbar h3{font-size:15px;font-weight:500}
+.status{font-size:12px;color:#75d6aa}
+.hero{text-align:center;padding:65px 10px 35px}
+.hero h1{font-size:clamp(30px,5vw,48px);margin:0 0 15px}
+.hero h1 span{
+  background:linear-gradient(90deg,#a58cff,#57c8ff);
+  -webkit-background-clip:text;color:transparent;
+}
+.hero p{color:var(--muted);line-height:1.7}
+.section-title{font-size:19px;margin:28px 0 18px}
+.tools{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:15px;
+}
+.tool{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:14px;padding:20px;cursor:pointer;
+  transition:.2s;min-height:155px;
+}
+.tool:hover{transform:translateY(-3px);border-color:var(--accent)}
+.tool-icon{font-size:28px;margin-bottom:15px}
+.tool h3{font-size:15px;margin:0 0 8px}
+.tool p{font-size:12px;color:var(--muted);line-height:1.6;margin:0}
+.badge{
+  display:inline-block;margin-top:12px;padding:4px 8px;
+  background:#252342;color:#c4b8ff;border-radius:20px;
+  font-size:10px;
+}
+.prompt-box{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:15px;padding:17px;margin-top:30px;
+}
+.prompt-box textarea{
+  width:100%;min-height:75px;resize:vertical;
+  background:transparent;border:0;outline:0;color:white;
+  font:14px Arial;line-height:1.6;
+}
+.prompt-footer{display:flex;justify-content:space-between;align-items:center}
+.prompt-footer span{color:var(--muted);font-size:11px}
+button{
+  background:var(--accent);color:white;border:0;
+  padding:11px 20px;border-radius:9px;cursor:pointer;
+}
+button:hover{opacity:.85}
+#notice{
+  display:none;margin-top:15px;padding:14px;
+  background:#191f31;border:1px solid var(--border);
+  border-radius:10px;color:#c6cbe0;font-size:13px;
+}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:55px}
+@media(max-width:900px){
+  .tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sidebar{width:210px}
+}
+@media(max-width:600px){
+  .app{display:block}
+  .sidebar{width:100%;padding:15px}
+  .logo{font-size:22px}
+  .tagline{margin-bottom:12px}
+  .nav-title{margin-top:12px}
+  .sidebar-bottom{display:none}
+  .main{padding:15px}
+  .hero{padding:40px 5px 20px}
+  .tools{grid-template-columns:1fr}
+  .tool{min-height:125px}
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+<aside class="sidebar">
+  <div class="logo">AMAR<span> AI</span></div>
+  <div class="tagline">Your All-in-One AI Platform</div>
+
+  <div class="nav-title">MAIN MENU</div>
+  <div class="nav active" onclick="showHome()">⌂ &nbsp; Dashboard</div>
+  <div class="nav" onclick="openTool('AI Chat')">✧ &nbsp; AI Chat</div>
+
+  <div class="nav-title">AI CREATION</div>
+  <div class="nav" onclick="openTool('Text to Video')">▶ &nbsp; Text to Video</div>
+  <div class="nav" onclick="openTool('Image to Video')">▣ &nbsp; Image to Video</div>
+  <div class="nav" onclick="openTool('Text to Image')">◈ &nbsp; Text to Image</div>
+  <div class="nav" onclick="openTool('AI Image Editor')">✎ &nbsp; Image Editor</div>
+
+  <div class="nav-title">MORE AI TOOLS</div>
+  <div class="nav" onclick="openTool('Text to Voice')">♫ &nbsp; Text to Voice</div>
+  <div class="nav" onclick="openTool('PDF Assistant')">▤ &nbsp; PDF Assistant</div>
+  <div class="nav" onclick="openTool('Coding Assistant')">⌘ &nbsp; Coding Assistant</div>
+
+  <div class="sidebar-bottom">
+    <hr style="border-color:#282e42">
+    <p>AMAR AI v1.0</p>
+    <p>Created by Amar Kumar Yadav</p>
+  </div>
+</aside>
+
+<main class="main">
+
+  <div class="topbar">
+    <h3>✧ AI Workspace</h3>
+    <span class="status">● Platform Preview</span>
+  </div>
+
+  <section class="hero">
+    <h1>Welcome to <span>Amar AI</span></h1>
+    <p>Your creativity. Your ideas. Powered by AI.<br>
+    What would you like to create today?</p>
+  </section>
+
+  <h2 class="section-title">Explore AI Tools</h2>
+
+  <div class="tools">
+
+    <div class="tool" onclick="openTool('AI Chat')">
+      <div class="tool-icon">💬</div>
+      <h3>AI Chat</h3>
+      <p>Ask questions, write content and solve problems.</p>
+      <span class="badge">AI Assistant</span>
+    </div>
+
+    <div class="tool" onclick="openTool('Text to Video')">
+      <div class="tool-icon">🎬</div>
+      <h3>Text to Video</h3>
+      <p>Generate videos from your creative text prompts.</p>
+      <span class="badge">Video Creation</span>
+    </div>
+
+    <div class="tool" onclick="openTool('Image to Video')">
+      <div class="tool-icon">🎞️</div>
+      <h3>Image to Video</h3>
+      <p>Turn your photos into animated videos.</p>
+      <span class="badge">Video Animation</span>
+    </div>
+
+    <div class="tool" onclick="openTool('Text to Image')">
+      <div class="tool-icon">🎨</div>
+      <h3>Text to Image</h3>
+      <p>Create beautiful images using AI prompts.</p>
+      <span class="badge">Image Generation</span>
+    </div>
+
+    <div class="tool" onclick="openTool('AI Image Editor')">
+      <div class="tool-icon">🖼️</div>
+      <h3>AI Image Editor</h3>
+      <p>Edit, enhance and transform your images.</p>
+      <span class="badge">Image Editing</span>
+    </div>
+
+    <div class="tool" onclick="openTool('Text to Voice')">
+      <div class="tool-icon">🎙️</div>
+      <h3>Text to Voice</h3>
+      <p>Convert your written content into speech.</p>
+      <span class="badge">Voice AI</span>
+    </div>
+
+    <div class="tool" onclick="openTool('PDF Assistant')">
+      <div class="tool-icon">📄</div>
+      <h3>PDF Assistant</h3>
+      <p>Upload documents and understand their content.</p>
+      <span class="badge">Document AI</span>
+    </div>
+
+    <div class="tool" onclick="openTool('Coding Assistant')">
+      <div class="tool-icon">💻</div>
+      <h3>Coding Assistant</h3>
+      <p>Generate code and get programming assistance.</p>
+      <span class="badge">Developer AI</span>
+    </div>
+
+    <div class="tool" onclick="openTool('AI Writing')">
+      <div class="tool-icon">✍️</div>
+      <h3>AI Writing</h3>
+      <p>Create articles, emails and professional content.</p>
+      <span class="badge">Content AI</span>
+    </div>
+
+  </div>
+
+  <div class="prompt-box">
+    <textarea id="prompt" placeholder="Describe what you want to create..."></textarea>
+    <div class="prompt-footer">
+      <span>✧ Powered by Amar AI</span>
+      <button onclick="startPrompt()">Get Started →</button>
+    </div>
+  </div>
+
+  <div id="notice"></div>
+
+  <footer>
+    © 2026 Amar AI | Created by Amar Kumar Yadav
+  </footer>
+
+</main>
+</div>
+
+<script>
+function openTool(name){
+  const notice=document.getElementById("notice");
+  notice.style.display="block";
+  notice.textContent=name+" selected. This tool's AI backend will be connected in the next development stage.";
+  document.querySelectorAll(".nav").forEach(n=>n.classList.remove("active"));
+  event.currentTarget.classList.add("active");
+  notice.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+function showHome(){
+  document.getElementById("notice").style.display="none";
+  document.querySelectorAll(".nav").forEach(n=>n.classList.remove("active"));
+  document.querySelector(".nav").classList.add("active");
+}
+
+function startPrompt(){
+  const prompt=document.getElementById("prompt").value.trim();
+  const notice=document.getElementById("notice");
+  notice.style.display="block";
+  notice.textContent=prompt
+    ? "Your prompt is ready. AI generation will be connected in the next stage."
+    : "Please enter your prompt first.";
+}
+</script>
+
+</body>
+</html>
